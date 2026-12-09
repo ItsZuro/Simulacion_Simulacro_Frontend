@@ -12,9 +12,9 @@ export const portalPhotos={
   fire:'https://images.pexels.com/photos/7805122/pexels-photo-7805122.jpeg?auto=compress&dpr=1&h=750&w=1260',
   pc:'https://images.pexels.com/photos/1038916/pexels-photo-1038916.jpeg?auto=compress&dpr=1&h=750&w=1260'
 }
-function Photo({src,alt,eager=false}:{src:string;alt:string;eager?:boolean}){
+export function Photo({src,alt,eager=false}:{src:string;alt:string;eager?:boolean}){
   const [failed,setFailed]=useState(false)
-  return <div className="portal-photo">{!failed&&<img src={src} alt={alt} loading={eager?'eager':'lazy'} decoding="async" referrerPolicy="no-referrer" onError={()=>setFailed(true)}/>}<span className="photo-credit">Imagen referencial</span></div>
+  return <div className="portal-photo">{!failed&&<img src={src} alt={alt} loading={eager?'eager':'lazy'} decoding="async" referrerPolicy="no-referrer" onError={()=>setFailed(true)}/>}{!failed&&<span className="photo-credit">Imagen referencial</span>}</div>
 }
 export function PublicHeader({account}:{account?:Account}){
   const {colorScheme,toggleColorScheme}=useMantineColorScheme()
